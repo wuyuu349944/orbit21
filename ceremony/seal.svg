@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+<defs>
+<linearGradient id="foil" x2=".75" y2="1"><stop stop-color="#815623"/><stop offset=".27" stop-color="#fff5ce"/><stop offset=".51" stop-color="#c99349"/><stop offset=".75" stop-color="#ffedb2"/><stop offset="1" stop-color="#986739"/></linearGradient>
+<radialGradient id="blue" cx=".4" cy=".25" r=".84"><stop stop-color="#385589"/><stop offset=".63" stop-color="#111c39"/><stop offset="1" stop-color="#030819"/></radialGradient>
+<path id="gem" d="M0-15 2-2 11 0 2 2 0 15 -2 2 -11 0 -2-2Z" fill="#ffe6ab"/>
+</defs>
+<g stroke="url(#foil)" fill="none">
+<circle cx="120" cy="120" r="111" fill="url(#blue)" stroke-width="7"/>
+<circle cx="120" cy="120" r="103" stroke-width="1.5"/>
+<circle cx="120" cy="120" r="96" stroke-width="6" stroke-dasharray="1 5"/>
+<circle cx="120" cy="120" r="88"/>
+<circle cx="120" cy="120" r="54" stroke-width="1.5"/>
+<ellipse cx="120" cy="120" rx="87" ry="27" transform="rotate(-25 120 120)" stroke-width="2"/>
+<ellipse cx="120" cy="120" rx="87" ry="24" transform="rotate(25 120 120)" opacity=".43"/>
+</g>
+<circle cx="120" cy="120" r="40" fill="url(#blue)"/>
+<text x="120" y="132" fill="#ffeaab" text-anchor="middle" font-size="34" font-family="Georgia,serif">XXI</text>
+<use href="#gem" x="120" y="51"/><use href="#gem" x="120" y="189"/><use href="#gem" x="54" y="150"/><use href="#gem" x="186" y="90"/>
+</svg>

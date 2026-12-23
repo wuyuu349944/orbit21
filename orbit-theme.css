@@ -1,0 +1,115 @@
+/* Each world keeps its own renderer. Only the journey overlays share these rules. */
+[data-orbit]{--o-paper:#fff1d1;--o-edge:#e8d2a96b;--o-font:Georgia,'Songti SC',STSong,SimSun,'Noto Serif CJK SC',serif;--o-glass:linear-gradient(125deg,#14244299,#070d1e80)}
+[data-orbit=home] body,[data-orbit=echo] body{font-family:var(--o-font);color:var(--o-paper)}
+[data-orbit=home] button,[data-orbit=echo] :is(aside,nav) :is(button,.echoReturn),[data-orbit=qiye] :is(.qbtn,.ticket-entry button,.ticket-close,.selfcard button){
+ font-family:var(--o-font);border:1px solid var(--o-edge);border-radius:40px;background:var(--o-glass);backdrop-filter:blur(12px);color:var(--o-paper);text-shadow:0 2px 9px #020619;letter-spacing:.12em;transition:color .3s,background .3s,box-shadow .3s;white-space:nowrap}
+[data-orbit=home] button:is(:hover,.on),[data-orbit=echo] :is(aside,nav) :is(button,.echoReturn):is(:hover,.lit),[data-orbit=qiye] :is(.qbtn,.ticket-entry button,.ticket-close,.selfcard button):hover{background:#fae9c5;color:#111930;text-shadow:none;box-shadow:0 0 22px #fcdf9c30}
+[data-orbit=home] #tabs button:not(.on):not(:hover),[data-orbit=home] #sound button:not(:hover),[data-orbit=home] #skip:not(:hover){border-color:transparent;backdrop-filter:none;background:transparent}
+[data-orbit=home] #cover{top:56%;width:100%}
+[data-orbit=home] #cover small:before,[data-orbit=home] #cover small:after,[data-orbit=echo] .dialogue:before{content:'';display:inline-block;width:clamp(34px,6vw,112px);height:1px;background:linear-gradient(90deg,transparent,#f6d7999c);vertical-align:middle;margin:0 18px}
+[data-orbit=home] #cover small:after{rotate:180deg}
+[data-orbit=home] h2{font-size:clamp(32px,min(6vw,8vh),86px);margin:1.75vh 0 3.4vh;text-indent:.23em;line-height:1.45}
+[data-orbit=home] :is(#begin,#open){padding:13px 34px;border-color:#ffde9e9c;box-shadow:0 0 25px #6894fc25,inset 0 0 19px #ffe3a511;font-size:clamp(14px,1.1vw,18px)}
+[data-orbit=home] #atlas header{color:#efdfbd}
+[data-orbit=home] #atlas footer p{color:#d3daed;line-height:1.7}
+[data-orbit=home] #atlas footer h1{font-size:clamp(34px,min(4.3vw,7vh),80px);margin:1.2vh 0}
+[data-orbit=home] #track{left:50%;gap:14px}
+[data-orbit=home] #track:has(.assemble){padding:0;bottom:16.7%;display:grid;grid-template-columns:repeat(3,1fr);width:max-content;justify-items:center;gap:13px 0;background:none;filter:none}
+[data-orbit=home] #track .assemble{grid-column:1/-1;font-size:clamp(15px,1.38vw,23px);padding:.82em 1.85em;background:linear-gradient(120deg,#28427388,#081531a1);border:1px solid #ffe6ada8;animation:orbitBreathe 2.8s ease-in-out infinite alternate}
+[data-orbit=home] #track .assemble:hover{background:#ffedc7}
+@keyframes orbitBreathe{from{box-shadow:0 0 20px #789cff38,inset 0 0 22px #ffde9f14}to{box-shadow:0 0 36px #80acff70,inset 0 0 28px #efdbb92b}}
+[data-orbit=home] #track b{display:block;width:17px;height:26px;color:transparent;background:conic-gradient(from 32deg,#fff6ca,#95b6f3,#e4eaff,#6b8ecc,#fff4c2);clip-path:polygon(55% 0,98% 35%,43% 100%,0 46%);text-shadow:none}
+[data-orbit=home] #track span{filter:drop-shadow(0 0 10px #9dbaffad)}
+[data-orbit=home] #track span:nth-child(2){filter:hue-rotate(-28deg) drop-shadow(0 0 10px #78ddea9e)}
+[data-orbit=home] #track span:nth-child(3){filter:hue-rotate(43deg) drop-shadow(0 0 10px #ee91c683)}
+[data-orbit=home] #track span:nth-child(2) b{animation-delay:-.8s}
+[data-orbit=home] #track span:nth-child(3) b{animation-delay:-1.6s}
+[data-orbit=home] #revisit{inset:auto 0 3.3vh;width:100%;max-width:none;transform:none;gap:10px;pointer-events:none}
+[data-orbit=home] #revisit button{pointer-events:auto;font-size:clamp(12px,1vw,16px);color:#f2dfb1;letter-spacing:.12em;background:#0a142d92}
+[data-orbit=home] #revisit button:hover{color:#14233a;background:#fdebca}
+[data-orbit=home] body:has(#revisit[hidden]) #skip:not([hidden]){display:block}
+[data-orbit=home] body.flying #revisit{visibility:hidden}
+[data-orbit=home] #tip{font-size:11px}
+[data-orbit=home] #atlas nav{bottom:8%}
+@media(max-width:1150px){
+ [data-orbit=home] #atlas footer{bottom:17%;left:4%;max-width:28vw}
+ [data-orbit=home] #atlas nav{bottom:17%;right:4%;gap:6px}
+ [data-orbit=home] #atlas nav button{padding:10px 13px}
+ [data-orbit=home] #tip{display:none}
+}
+@media(max-width:760px){
+ [data-orbit=home] #atlas header{font-size:12px;top:3%}
+ [data-orbit=home] #atlas footer{top:17%;bottom:auto;max-width:none;left:0;width:100%;text-align:center}
+ [data-orbit=home] #atlas footer h1{font-size:26px;margin:5px}
+ [data-orbit=home] #atlas footer p{margin:0;font-size:11px}
+ [data-orbit=home] #atlas footer small{display:none}
+ [data-orbit=home] #atlas nav{bottom:11.8%;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
+ [data-orbit=home] #atlas #track{bottom:22%}
+ [data-orbit=home] #track:has(.assemble){display:flex;gap:10px}
+ [data-orbit=home] #track .assemble{padding:10px 16px}
+ [data-orbit=home] #revisit{gap:5px;bottom:2.3%}
+ [data-orbit=home] #revisit button{padding:8px 9px;font-size:11px}
+ [data-orbit=home] #sound{top:8%;left:3%;right:auto}
+ [data-orbit=home] #sound button{padding:8px 5px}
+ [data-orbit=home] #tabs{top:8%;right:3%}
+ [data-orbit=home] #tabs button{padding:7px 9px}
+ [data-orbit=home] #verse{font-size:14px;line-height:1.9}
+}
+[data-orbit=echo] .dialogue{font-family:var(--o-font);color:#fff2d4;text-shadow:0 1px 10px #000,0 0 24px #081324;letter-spacing:.16em;line-height:1.85;margin-bottom:2.8vh;text-wrap:balance}
+[data-orbit=echo] .dialogue:before{display:block;margin:0 auto 1.6vh;width:146px;background:linear-gradient(90deg,transparent,#dfc791,transparent)}
+[data-orbit=echo] .dialogue:empty{display:none}
+[data-orbit=echo] aside{max-height:72vh;overflow-y:auto;scrollbar-width:thin}
+[data-orbit=echo] aside button{font-size:clamp(14px,1.22vw,18px);padding:11px 22px}
+[data-orbit=echo] aside .actions{gap:11px}
+[data-orbit=echo] nav{bottom:3.8vh;left:50%;right:auto;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:9px}
+[data-orbit=echo] nav :is(button,.echoReturn){font-size:14px;padding:10px 16px;line-height:1.1;opacity:.94}
+[data-orbit=echo] footer{font:12px var(--o-font);bottom:11%;left:5%;max-width:90%;text-align:center;color:#d2def5}
+[data-orbit=echo] #echoHandHUD .echoFinger,[data-orbit=echo] #echoHandStatus,[data-orbit=echo] #echoMusicPanel{font-family:var(--o-font);color:#fff0c7}
+[data-orbit=echo] #echoHandHUD .echoFinger{border-radius:9px;background:#07112bb8;border-color:#dbca9357}
+[data-orbit=echo] video{box-shadow:0 6px 35px #01051770}
+[data-orbit=echo] body.hide #orbitBook{display:none}
+[data-orbit=qiye] :is(.qcard,.selfcard){background:radial-gradient(ellipse at 50% 0,#243454c9,#090e21ea 72%);border:1px solid var(--o-edge);border-radius:18px;color:#f5e6c7;font:16px/1.92 var(--o-font);letter-spacing:.08em;max-height:86vh;overflow:auto;box-shadow:0 24px 88px #03041280}
+[data-orbit=qiye] :is(.qcard,.selfcard) h2{color:#ffebbe;font:400 27px/1.5 var(--o-font);letter-spacing:.17em}
+[data-orbit=qiye] .selfcard p{color:#e0e6f7;font-size:15px}
+[data-orbit=qiye] .ticket{background:linear-gradient(117deg,#fff7e8,#f0e3cd);color:#303553;border-radius:12px;outline:1px solid #af8b546b;outline-offset:-10px;box-shadow:0 20px 70px #03051991;font-family:var(--o-font)}
+[data-orbit=qiye] .ticket-stub{color:#f3dbac;background:linear-gradient(154deg,#24365b,#0b142c);border-radius:0 12px 12px 0}
+[data-orbit=qiye] .ticket-stub small{color:#f5e2bc}
+[data-orbit=qiye] .ticket-stub:before{content:'';width:64%;aspect-ratio:1;background:url('ceremony/seal.svg') no-repeat center/contain}
+[data-orbit=qiye] .ticket-stub strong{display:none}
+[data-orbit=qiye] .ticket h2{font-family:var(--o-font);letter-spacing:.16em}
+[data-orbit=qiye] .qbar{gap:10px;bottom:3%}
+[data-orbit=qiye] .route-note{color:#ffebbf;background:#09142bd9;letter-spacing:.1em;font-family:var(--o-font)}
+[data-orbit=huimeng] :is(.hmpaper,.mg-top){border-radius:8px;outline:1px solid #aa854e61;outline-offset:-9px;background:linear-gradient(120deg,#fffbefed,#f5ead8f5);color:#333551;box-shadow:0 18px 65px #34446130}
+[data-orbit=huimeng] :is(.hmpaper,.hm-toast,.hm-button,.mg,.mg button,.hmpaper p,.hmpaper h1,.mg h2){font-family:var(--o-font);letter-spacing:.085em}
+[data-orbit=huimeng] .hmpaper{max-height:86vh;overflow:auto}
+[data-orbit=huimeng] .hmpaper h1{letter-spacing:.18em}
+[data-orbit=huimeng] .hmkicker{color:#83673e}
+[data-orbit=huimeng] .hmkicker:before{content:'';display:block;width:53px;height:53px;background:url('ceremony/seal.svg') no-repeat center/contain;margin:0 auto 15px}
+[data-orbit=huimeng] .hmbar{max-width:96vw;flex-wrap:wrap;width:max-content;justify-content:center}
+[data-orbit=huimeng] :is(.hm-button,.mg button:not(.pigment)){white-space:nowrap;color:#263351;border-color:#b79a6377;background:#fff9e9dc;box-shadow:0 4px 16px #4d426714}
+[data-orbit=huimeng] :is(.hm-button:hover,.hmpaper .hm-button:first-of-type,.mg button:not(.pigment):hover){color:#ffefcc;background:#162747}
+[data-orbit=huimeng] body:has(.mg,.hmveil) .hmbar{visibility:hidden}
+
+.orbit-shard{position:fixed;pointer-events:none;z-index:98;filter:hue-rotate(var(--hue)) drop-shadow(0 0 9px #a3cbff) drop-shadow(0 0 21px #668fff)}
+.orbit-shard b{position:absolute;top:-13px;left:-9px;width:18px;height:26px;color:transparent;background:conic-gradient(from 32deg,#fff6ca,#95b6f3,#e4eaff,#6b8ecc,#fff4c2);clip-path:polygon(55% 0,98% 35%,43% 100%,0 46%)}
+[data-orbit=home] body:has(.orbit-shard):after{content:'';pointer-events:none;position:fixed;inset:0;background:radial-gradient(ellipse at 50% 46%,#ffedcb 0,#84baff85 12%,transparent 45%);opacity:0;animation:orbFlare .42s .62s ease-out both}
+@keyframes orbFlare{0%{opacity:0;scale:.1}60%{opacity:.85}100%{opacity:.12;scale:1.7}}
+
+html[data-orbit=home] #atlas #track:has(.assemble){display:flex;align-items:center;flex-direction:column;width:fit-content;gap:8px}
+#track:empty{display:none}
+html[data-orbit=home] #atlas #track:has(.assemble) span{position:absolute;left:50%;top:50%;margin:-13px 0 0 -8px;animation:haloSpin 17s linear infinite;animation-delay:calc(var(--n,0)*-5.666s)}
+#track span:nth-child(2){--n:1}#track span:nth-child(3){--n:2}
+@keyframes haloSpin{from{transform:rotate(0) translateY(clamp(62px,11vh,130px)) rotate(17deg)}to{transform:rotate(360deg) translateY(clamp(62px,11vh,130px)) rotate(17deg)}}
+html[data-orbit=home] #atlas #track .assemble{border:none;animation:none;letter-spacing:.16em;padding:1em;font-size:clamp(14px,1.25vw,21px);box-shadow:none;backdrop-filter:none;background:none;text-shadow:0 1px 6px #000,0 0 14px #ffd683;color:#fff3cf}
+#atlas #track .assemble:hover{filter:brightness(1.4)}
+html[data-orbit=home] #atlas #track:has(.assemble){position:fixed;left:50%;bottom:auto;top:49%;transform:translate(-50%,-50%);z-index:3;pointer-events:none}
+html[data-orbit=home] #atlas #track .assemble{pointer-events:auto;border-radius:50%;background:radial-gradient(ellipse,#091022db,#0a1b40a8 50%,transparent 72%);text-shadow:0 1px 5px #020210,0 0 11px #ffd066}
+#track:has(.assemble):before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(124px,22vh,260px);aspect-ratio:1;border:1px solid #eac47a63;border-radius:50%;box-shadow:0 0 32px #83c7ff38,inset 0 0 32px #82cfff24}
+#track:has(.assemble) span{pointer-events:none;z-index:1}
+@media(prefers-reduced-motion:reduce){html[data-orbit=home] #atlas #track:has(.assemble) span{animation-play-state:paused}}
+
+html[data-orbit=home] #atlas #track:has(.assemble){top:77%;left:50%}
+html[data-orbit=home] #atlas #track:has(.assemble):before{width:clamp(110px,17vh,180px)}
+html[data-orbit=home] #atlas #track:has(.assemble) span{animation-name:lowerShardOrbit}
+@keyframes lowerShardOrbit{from{transform:rotate(0) translateY(clamp(55px,8.5vh,90px)) rotate(17deg)}to{transform:rotate(360deg) translateY(clamp(55px,8.5vh,90px)) rotate(17deg)}}
+@media(max-width:760px){html[data-orbit=home] #atlas #track:has(.assemble){top:65%}}

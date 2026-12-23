@@ -1,0 +1,18 @@
+:root{--ink:#060b19;--ivory:#fff1d1;--gold:#edd299;--silver:#c9d6ed;--serif:Georgia,'Songti SC','STSong','SimSun','Noto Serif CJK SC',serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ivory);font:16px var(--serif);letter-spacing:.105em;background:transparent}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;letter-spacing:.13em;color:var(--ivory);border-radius:50px;padding:12px 23px;border:1px solid #e1d2ae63;background:linear-gradient(115deg,#17244363,#0a112433);backdrop-filter:blur(12px);transition:.35s;white-space:nowrap}
+button:hover,button:focus-visible{background:#f9e8c5;color:#0f1a31;box-shadow:0 0 28px #fad29836}
+button.primary{background:linear-gradient(125deg,#fff5dc,#ead09a);color:#332914;box-shadow:inset 0 1px #fff9,0 0 28px #e7ae5429}
+button.primary:hover{background:#fff1d2;box-shadow:0 0 30px #f7c36666}
+small{font:normal 11px Georgia,serif;color:var(--gold);letter-spacing:.36em}
+h1,h2,p{font-weight:400;margin:0}
+#music{font-size:13px}
+.topline{position:fixed;top:4%;left:4.6%;right:4.6%;display:flex;align-items:center;justify-content:space-between;z-index:4}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.topline{top:2.7%}small{font-size:10px;letter-spacing:.24em}button{font-size:13px;padding:10px 16px}}
+
+button:focus-visible{outline:1px solid #fff4cf;outline-offset:4px}
+.topline small{display:flex;align-items:center;gap:1rem}
+.topline small:before{content:'';width:13px;height:18px;background:linear-gradient(125deg,#fff7cf 38%,#94c5ec 50%,#ffeabf 74%);clip-path:polygon(50% 0,96% 48%,50% 100%,5% 48%)}
+@media(min-width:800px){.topline small:after{content:'';width:5vw;height:1px;background:linear-gradient(90deg,#ecc98a7a,transparent)}}

@@ -1,0 +1,27 @@
+#sky{opacity:.14}body{background:transparent}#view{transition:opacity 1s}
+body[data-stage=done] #view{opacity:.08}
+body[data-stage=done] header section{visibility:hidden}
+body[data-stage=drop] main h2{font-size:clamp(21px,2.4vw,38px);letter-spacing:.22em}
+main{padding:0 4%;bottom:6%;line-height:1.6}
+main h2{font-size:clamp(18px,min(2.6vw,3.9vh),38px);line-height:1.45;margin:0 auto 1.7vh;text-wrap:balance}
+main p{color:#dfdfeb;font-size:clamp(13px,1.18vw,19px)}
+main button{font-size:clamp(13px,1.14vw,18px)}
+#award{font-size:14px;letter-spacing:.23em;color:#ffdf9f;animation:appear .65s}
+#ticket{width:min(730px,83vw);padding:0;background:linear-gradient(123deg,#fce6ae,#886138 20%,#faf0c5 49%,#a5743a 75%,#fff1c5);color:#ffedc5;box-shadow:0 12px 70px #0009,0 0 92px #84bcff33;outline:none;padding:1px;border-radius:14px;line-height:1.8;animation:arrive 1.2s cubic-bezier(.18,.73,.22,1) both;mask:radial-gradient(circle 13px at 77% 0,transparent 12px,#000 13px) top/100% 51% no-repeat,radial-gradient(circle 13px at 77% 100%,transparent 12px,#000 13px) bottom/100% 51% no-repeat}
+.foil{position:relative;display:grid;grid-template-columns:77% 23%;background:radial-gradient(ellipse at 94% 110%,#374f85,transparent 54%),linear-gradient(125deg,#243864,#09132a 46%,#111d3b);border-radius:13px;overflow:hidden}
+.foil:before{content:"";position:absolute;inset:9px;border:1px solid #e8c98b82;border-radius:7px;pointer-events:none}
+.foil:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 33%,#ffedbc21 50%,transparent 63%);animation:foil 6s infinite}
+@keyframes foil{0%{translate:-92%}53%,100%{translate:110%}}
+@keyframes arrive{from{opacity:0;transform:translate(-50%,2%) perspective(900px) rotateX(-48deg) scale(.29)}to{opacity:1;transform:translate(-50%,-50%)}}
+#ticket small{color:#efcd95;font-size:clamp(9px,1vw,12px)}
+#ticket h2{font-size:clamp(21px,2.25vw,40px);margin:1.5vh auto;letter-spacing:.15em}
+#ticket .copy{padding:clamp(27px,5vh,60px) 6%;max-height:51vh;overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin}
+#ticket .copy p{margin:0 auto;font-size:clamp(13px,1.05vw,18px);white-space:pre-line;color:#d9e2f5}
+#ticket .copy img{margin:1vh auto 0;display:block;max-height:19vh;max-width:96%}
+#ticket .stub{border-left:1px dashed #f0cd8d82;display:grid;place-content:center;justify-items:center;gap:15px}
+.stub img{width:70%;max-width:120px;filter:drop-shadow(0 5px 12px #0007)}
+#ticket .stub small{font-size:10px;letter-spacing:.24em}
+#ticket .rule{margin:2vh auto 0;color:#f1cb88;font-size:12px}
+.rule:after,.rule:before{content:"";display:inline-block;vertical-align:middle;margin:0 11px;width:23%;height:1px;background:linear-gradient(90deg,transparent,#e6c089)}
+.rule:after{transform:rotate(180deg)}
+@media(max-width:760px){#ticket{width:92%}#ticket .stub small{font-size:8px;letter-spacing:.06em}main{bottom:4%}#award{top:7%}main button{padding:9px 13px;margin:3px}header section small{letter-spacing:.1em}header{top:3%}#ticket .copy{max-height:45vh}body[data-stage=done] #award{top:10%}}

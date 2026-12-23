@@ -1,0 +1,49 @@
+#extra,#act{position:fixed;inset:0;pointer-events:none}
+#act{text-align:center;display:grid;place-items:center}
+#act:empty{display:none}
+#act small{display:block;letter-spacing:.35em}
+#act .slip{animation:slip 1.2s cubic-bezier(.14,.83,.21,1) both;position:absolute;top:26%;width:min(410px,78vw);padding:24px;color:#3d3023;background:linear-gradient(120deg,#decba3,#fff6e1 48%,#e8cd95);outline:1px solid #9871318c;outline-offset:-8px;box-shadow:0 14px 70px #01031288,0 0 35px #ffd78045;line-height:1.8}
+.slip small,.slip span{color:#88622e}
+.slip strong,.credits strong{font-weight:400;display:block;margin:14px auto;font-size:clamp(16px,1.55vw,23px)}
+@keyframes slip{from{opacity:0;transform:translateY(120%) scale(.25) rotate(16deg)}to{opacity:1;transform:translateY(-45%) rotate(-3deg)}}
+body[data-stage=appeal] main{bottom:50%;translate:0 50%}
+body[data-stage=appeal] main h2{font-size:clamp(32px,4vw,68px);margin-bottom:1vh}
+body[data-stage=appeal] main p{margin-bottom:5vh}
+body[data-stage=appeal] main button{padding:16px 24px;margin:7px;background-color:#0b132878}
+body[data-stage=appeal] main button:hover{background:#f5e6c2}
+.odds{position:absolute;top:40%;transform:translateY(-50%);width:min(65vw,55vh)}
+.odds small{font-size:14px}
+.odds output{display:block;font:italic clamp(55px,min(13vw,13vh),138px)/1.3 Georgia,serif;color:#ffe4a6;text-shadow:0 0 36px #f8ad5599;letter-spacing:.015em}
+.odds input{position:absolute;top:calc(50% + 29vh);width:min(72vw,65vh);left:50%;transform:translateX(-50%);pointer-events:auto;appearance:none;cursor:ew-resize;touch-action:none;height:42px;background:linear-gradient(90deg,#ffdc91 var(--p),#bec6dc66 var(--p)) center / 100% 2px no-repeat;margin:0}
+.odds input::-webkit-slider-thumb{appearance:none;width:36px;height:36px;background:url('star.svg') no-repeat center/contain;filter:drop-shadow(0 0 9px #ffd278)}
+.odds input::-moz-range-thumb{width:34px;height:34px;background:url('star.svg') no-repeat center/contain;border:none}
+.odds span{position:absolute;width:100%;left:0;top:calc(50% + 29vh + 43px);font-size:13px;color:#f2ddb3}
+body[data-stage=credits] header,body[data-stage=peek] header section,body[data-stage=chase] header section{visibility:hidden}
+body[data-stage=credits] #act{background:#01030bf0;animation:appear 1.35s both}
+.credits{line-height:2.2;color:#c4cde0;animation:appear 1.5s both}
+.credits strong{color:#ffefcc;font-size:clamp(28px,4vw,60px)}
+body:is([data-stage=privilege],[data-stage=all],[data-stage=shuffle]) #extra{background:linear-gradient(transparent 64%,#02061799 89%)}
+body[data-stage=privilege] main{bottom:3.4%}
+body[data-stage=privilege] main p{margin:5px auto}
+body[data-stage=won] main button,body[data-stage=empty] main button{padding-inline:34px;background:#f8e6be;color:#131c34}
+body[data-stage=shuffle] main{bottom:9%}
+body[data-stage=done] #view{opacity:0}
+@media(max-width:980px){body[data-stage=appeal] main button{display:block;min-width:270px;margin:12px auto;padding:12px}body[data-stage=appeal] main{bottom:45%}}
+@media(max-height:570px){body[data-stage=appeal] main button{display:inline-block;min-width:auto;margin:5px;padding:9px 13px}.odds span{display:none}body[data-stage=privilege] main h2{font-size:16px}body[data-stage=privilege] main button{padding:6px}}
+
+body[data-stage=arena] #extra{background:radial-gradient(ellipse at 50% 44%,#02061d1f,#01051a55);z-index:1}
+body[data-stage=arena] #view{opacity:0}
+body[data-stage=arena] :is(main,#act,header,#award){z-index:2}
+body[data-stage=arena] main{bottom:2.1%;line-height:1.3}
+body[data-stage=arena] main h2{font-size:clamp(16px,2.6vh,29px);margin:0}
+body[data-stage=arena] main p,body[data-stage=arena] main button{font-size:clamp(12px,1.98vh,18px);margin:3px 6px}
+body[data-stage=arena] main button{padding:7px 20px}
+body[data-stage=arena] .level{font-family:var(--serif);position:absolute;top:5.8%;font-size:clamp(15px,1.4vw,25px);letter-spacing:.3em}
+body[data-stage=arena] #award{top:11%;pointer-events:none}
+body[data-stage=shuffle] main{bottom:5%}
+@media(max-width:680px),(max-height:630px){body[data-stage=arena] .level{display:none}body[data-stage=arena] main p{line-height:1.3}body[data-stage=arena] main{bottom:1%}}
+
+body:is([data-stage=arena],[data-stage=shuffle]) #view{visibility:visible;opacity:0;transition:none}
+body:is([data-stage=arena],[data-stage=shuffle]) #sky{transition:none;filter:none!important;opacity:.06}
+body[data-stage=arena] #award{top:9.6%;font-size:12px}
+@media(max-height:720px){body[data-stage=arena] main{bottom:1.4%}body[data-stage=arena] main h2{line-height:1.16}body[data-stage=arena] main button{padding:5px 15px}}

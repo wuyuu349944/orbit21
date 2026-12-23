@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><meta name="robots" content="noindex, nofollow, noarchive"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>星河生日 · 第 21 次公转</title>
+<style>body{margin:0;background:#02040d;overflow:hidden}iframe,canvas{position:fixed;inset:0;width:100%;height:100%;border:none}iframe{opacity:0;transition:opacity .54s}</style>
+<canvas id="sky"></canvas><canvas id="mist"></canvas>
+<script src="journal.js" data-world="finale"></script><script src="ceremony/sky.js"></script>
+<script>
+Celestial.init()
+let muted=localStorage.orbitMuted==='1',busy=false,sceneMood,ac,master,bus,noise,source,duckLevel=1
+const audio={},files={shuffle:'shuffle',cake:'wish',wish:'wish',fire:'fire',drop:'drop',gift:'gift',letter:'home',ending:'home'}
+function play(){
+ if(!window.AudioContext)return
+ if(!ac){
+  ac=new AudioContext();master=ac.createGain();master.gain.value=muted?0:1
+  const lim=ac.createDynamicsCompressor();lim.threshold.value=-9;lim.ratio.value=6
+  master.connect(lim).connect(ac.destination);bus=ac.createGain();bus.connect(master)
+  noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);let data=noise.getChannelData(0)
+  for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
+ }
+ if(ac.state!=='running')ac.resume().catch(()=>{})
+}
+function load(k){if(!ac)return;return audio[k]??=fetch('ceremony/'+k+'.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(()=>null)}
+function duck(v,d=.16){duckLevel=v;if(ac)bus.gain.setTargetAtTime(v,ac.currentTime,d)}
+async function setMood(m){
+ let k=files[m]||m;sceneMood=m;duck(({wish:.32,cake:.59,fire:.96,drop:.67,gift:.8,letter:.47,ending:.78})[m]||.5)
+ if(!ac||source?.name===k)return
+ const b=await load(k);if(!b||files[sceneMood]!==k||source?.name===k)return
+ let t=ac.currentTime,fade=['fire','gift','drop'].includes(m)?.09:.82
+ if(source){source.g.gain.setTargetAtTime(0,t,fade*.29);source.s.stop(t+fade*1.7)}
+ let s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=k!=='fire'
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+fade)
+ s.connect(g).connect(bus);s.start(t);source={s,g,name:k}
+}
+function bell(f,t=ac?.currentTime,v=.086,len=2.5){
+ if(!ac)return
+ for(let [m,k] of [[1,1],[2,.21],[3.01,.055],[4.15,.021]]){
+ let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*m;o.connect(g).connect(master);g.gain.setValueAtTime(.00001,t);g.gain.exponentialRampToValueAtTime(v*k,t+.027);g.gain.exponentialRampToValueAtTime(.00001,t+len/Math.sqrt(m));o.start(t);o.stop(t+len)}
+}
+function sweep(power=.12,up=false,len=1.25){
+ if(!ac)return
+ let t=ac.currentTime,n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain()
+ n.buffer=noise;f.type=up?'bandpass':'lowpass';f.frequency.setValueAtTime(up?280:610,t);f.frequency.exponentialRampToValueAtTime(up?3800:54,t+len)
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(power,t+(up?.82:.018)*len);g.gain.exponentialRampToValueAtTime(.0001,t+len)
+ n.connect(f).connect(g).connect(master);n.start(t);n.stop(t+len)
+ if(!up){let o=ac.createOscillator();o.frequency.setValueAtTime(96,t);o.frequency.exponentialRampToValueAtTime(39,t+.45);o.connect(g);o.start(t);o.stop(t+len)}
+}
+function sparkle(){if(ac)[72,76,79,83,86,91,96].forEach((n,i)=>bell(440*2**((n-69)/12),ac.currentTime+i*.076,.062,2.4))}
+function unlock(n){orbitMedals.grant(n)}
+function label(){let b=frame.contentDocument?.getElementById('music');if(b){b.textContent=muted?'♫ 已静音':'♫ 音乐';b.setAttribute('aria-pressed',String(!muted))}}
+function musicToggle(){play();muted=!muted;localStorage.orbitMuted=muted?'1':'0';if(master)master.gain.setTargetAtTime(muted?0:1,ac.currentTime,.07);label()}
+const frame=document.createElement('iframe');frame.title='星河生日';frame.allow='camera; microphone; autoplay'
+frame.onload=()=>{busy=false;frame.contentWindow.addEventListener('keydown',e=>{if(e.code==='KeyJ'&&!e.repeat&&!e.target.closest('input,textarea,[contenteditable]'))orbitMedals.board()});label();for(let e of ['pointerdown','keydown'])frame.contentWindow.addEventListener(e,play,true);requestAnimationFrame(()=>frame.style.opacity=1)}
+const routes={cake:'cake',gift:'gifts',letter:'letter',ending:'ending'}
+function enter(target){
+ setMood(target==='gift'?'drop':target)
+ frame.src='ceremony/'+routes[target]+'.html'
+ if(target==='cake'){load('fire');load('drop')}
+ if(target==='gift'){load('gift');load('home');load('shuffle')}
+}
+function switchPage(route){
+ if(busy)return
+ busy=true;frame.style.opacity=0;let target=route===true?'gift':route
+ if(target==='gift')duck(0,.085)
+ else sweep(.052,true,.82)
+ setTimeout(()=>enter(target),570)
+}
+play()
+let route=location.hash.slice(1)
+enter(localStorage.orbitCompleted&&Object.hasOwn(routes,route)?route:'cake')
+document.body.append(frame)
+</script></html>

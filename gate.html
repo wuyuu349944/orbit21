@@ -1,0 +1,106 @@
+<!doctype html><html lang="zh-CN"><meta name="robots" content="noindex, nofollow, noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星际密钥 · ORBIT</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff1d1;text-align:center;font:16px Georgia,STSong,SimSun,serif;overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%;background:#000}
+main{position:absolute;top:51%;width:100%;text-align:center}
+h1{font:400 clamp(19px,2.45vw,42px)/1.6 STSong,SimSun,serif;margin:0 0 2.8vh;letter-spacing:.12em;text-shadow:0 0 21px #ffe0a948}
+p{font-size:clamp(14px,1.15vw,18px);color:#ddd9d1;letter-spacing:.15em;margin:0}
+label{display:block;position:relative;width:min(348px,86vw);margin:2.6vh auto 1.8vh}
+input{display:block;width:100%;height:clamp(50px,8vh,68px);border-radius:14px;border:1px solid #a29d9366;color:#ffe2a1;background:#080808e6;text-align:center;outline:0;font:24px Georgia;letter-spacing:.78em;text-indent:.78em;caret-color:#ffda83;transition:.25s;cursor:text}
+input::placeholder{font:15px STSong,serif;letter-spacing:.15em;color:#c9d3e0;text-indent:0}
+input:focus{border-color:#ffe19bc9;box-shadow:0 0 28px #ffda8815,inset 0 0 24px #ffda8809}
+i{position:absolute;top:-9px;left:var(--x);line-height:18px;color:#bab7ae;font-style:normal;font-size:15px;pointer-events:none;background:#000;border-radius:50%;width:18px;margin-left:-9px;transition:color .2s}
+i.lit{color:#ffe49b;text-shadow:0 0 10px gold}
+#hint{font-size:14px;color:#ffdeaa;letter-spacing:.06em}
+#entry{animation:rise .7s both}
+@keyframes rise{from{opacity:0}to{opacity:1}}
+@media(max-height:540px){main{top:42%}h1{margin-bottom:1vh}}
+</style><canvas></canvas><main><h1>这片宇宙，只为一个人开放。</h1><div id="entry"><p>请输入属于你的星际密钥</p><label><input type="password" autofocus autocomplete="off" inputmode="numeric" maxlength="4" placeholder="点击输入四位数字" aria-label="四位数字密钥"><i style="--x:32%">✦</i><i style="--x:44%">✦</i><i style="--x:56%">✦</i><i style="--x:68%">✦</i></label><p id="hint" role="status"></p></div></main>
+<script>
+(async()=>{
+const $=s=>document.querySelector(s),cv=$('canvas'),g=cv.getContext('2d'),box=$('input'),stars=[...document.querySelectorAll('i')],main=$('main')
+let busy=false,fail=0,count=0,ac,raf,win=0,px=-999,py=-999,halt=false
+async function inside(fresh){
+ const res=await fetch('/index.html',{headers:{'X-Orbit':'inside'}})
+ if(!res.ok)return false
+ const html=await res.text()
+ if(fresh)sessionStorage.orbitStart='yes'
+ halt=true;cancelAnimationFrame(raf);ac?.close();g.globalCompositeOperation='destination-over';g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,cv.width,cv.height);const image=fresh?cv.toDataURL():null
+ document.open();document.write(html.replace('</title>','</title><style id="blackIntro">body:has(#atlas[hidden]){background:#000!important}</style>'));document.close()
+ if(image){const veil=new Image();veil.src=image;veil.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:999999;pointer-events:none;background:#000';document.documentElement.append(veil)
+ const fade=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{veil.animate([{opacity:1},{opacity:0}],{duration:720,fill:'forwards'}).onfinish=()=>veil.remove()}))
+ if(document.readyState==='complete')fade();else window.addEventListener('load',fade,{once:true})}
+ return true
+}
+if(sessionStorage.orbitEntry==='yes'){main.hidden=true;if(await inside(false))return;main.hidden=false}
+function tone(f,d=1,v=.04){
+ if(localStorage.orbitMuted==='1')return
+ ac??=new AudioContext();ac.resume()
+ let o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime
+ o.frequency.value=f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v,t+.05);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a).connect(ac.destination);o.start();o.stop(t+d)
+}
+let w,h,f,seed=217
+const R=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),N=()=>R()+R()+R()-1.5,S=Math.sin,C=Math.cos,T=Math.PI*2
+function ease(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+function resize(){let k=Math.min(devicePixelRatio,1720/innerWidth,1100/innerHeight);w=cv.width=innerWidth*k;h=cv.height=innerHeight*k;f=Math.min(w*.67,h)}
+addEventListener("resize",resize);resize()
+const tile=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h})
+const tint=['#729aff','#f4f2ed','#ffcb86','#f6e4ff','#ad84ff','#fa92d0','#63e4dd']
+const sprites=tint.map(c=>{let b=tile(100,100),q=b.getContext('2d'),d=q.createRadialGradient(50,50,0,50,50,50);for(let [p,a] of [[0,'ff'],[.065,'bc'],[.18,'54'],[.4,'18'],[1,'00']])d.addColorStop(p,c+a);q.fillStyle=d;q.fillRect(0,0,100,100);return b})
+function dot(x,y,r,i,a){if(a<.002)return;g.globalAlpha=Math.min(a,1);g.drawImage(sprites[i],x-r/2,y-r/2,r,r)}
+const skyDust=Array.from({length:2400},()=>[R()-.5,R()-.5,R(),R()*T])
+const letters=[[0,0]]
+const particles=1600,D=new Float32Array(particles*12)
+for(let i=0;i<particles;i++){
+ let j=i*12,u=R(),r=u**1.36,a=r*6.7+(i%3)*T/3+N()*(.28+r*.62)+.08*S(31*r),z=R()*2-1,b=R()*T,rho=Math.sqrt(1-z*z),l=letters[i%letters.length]
+ D.set([r*C(a),N()*(.038+.09*r),r*S(a),rho*C(b),z,rho*S(b),R(),N(),l[0],l[1],R()*T,R()],j)
+}
+function bloom(x,y,r,k,p){dot(x,y,r,k,p);dot(x,y,r*.27,k,p*.6)}
+
+function frame(ms){
+ if(halt)return
+ let pulse=win?.46+.42*Math.exp(-(((ms-win-960)/410)**2)):.56+.2*S(ms*.002)
+ let t=0,first=0,orb=0,blast=0,collapse=0,E=()=>0
+ let x0=w*.5,y0=h*(.30+.13*ease((ms-(win||ms))/5200)),br=.24+.37*first-.46*collapse+.42*blast
+ g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);g.globalCompositeOperation='lighter'
+ 
+ for(let [x,y,z,b] of skyDust){
+ let m=1+z*(.28*first+.26*orb+.65*blast),X=x0+x*w*m,Y=h*.5+y*h*m
+ dot(X,Y,1.7+z**9*7,z>.95?2:1,br*(.62+.33*S(ms*.001+b)))
+ }
+ if(t<4.2||t>16&&t<20.5){
+ let v=t<5?(1-E(3.2,3.94))*(.5+.5*pulse):collapse*(1-blast)
+ bloom(x0,y0,f*.95,2,v*.29);bloom(x0,y0,54,2,v);dot(x0,y0,16,3,v)
+ for(let i=0;i<1600;i++){let j=i*12,d=D[j+6]**2*f*(.03+.18*v),a=D[j+10]+ms*.00013;dot(x0+d*C(a),y0+d*S(a)*.72,2+D[j+11]*3,2,v*(1-D[j+6])*.56)}
+ }
+
+ raf=requestAnimationFrame(frame)
+}
+raf=requestAnimationFrame(frame)
+document.onkeydown=e=>{if(!busy&&/^[0-9]$/.test(e.key)&&document.activeElement!==box)box.focus()}
+const sleep=n=>new Promise(r=>setTimeout(r,n))
+box.oninput=async()=>{
+ if(busy)return
+ box.value=box.value.replace(/\D/g,'').slice(0,4)
+ let n=box.value.length;stars.forEach((s,i)=>s.classList.toggle('lit',i<n))
+ if(n>count){tone([392,493.88,587.33,784][n-1]);if(!count)tone(146.83,5,.022)}
+ count=n;if(n!==4)return
+ busy=box.readOnly=true
+ let ok=false,msg=''
+ try{let res=await fetch('/unlock',{method:'POST',headers:{'X-Orbit':'entry'},body:box.value});ok=res.ok;if(res.status!==401&&!ok)throw Error()}catch{msg='请用 Start.bat 启动网站，再输入密钥。'}
+ if(!ok){
+ tone(196,.65);$('label').animate([{translate:'0'},{translate:'-8px'},{translate:'7px'},{translate:'0'}],360)
+ $('#hint').textContent=msg||['嗯……好像不是这个。','再想想，什么日子对你来说很特别？','提示：你的生日，四位数字。','月份在前，日期在后哦。'][Math.min(3,fail++)]
+ await sleep(700);box.value='';count=0;stars.forEach(s=>s.classList.remove('lit'));busy=box.readOnly=false;box.focus();return
+ }
+ sessionStorage.orbitEntry='yes'
+ const script=document.createElement('script');script.src='/orbit21/config.js';document.head.append(script)
+ win=performance.now();box.style.visibility='hidden';$('#hint').textContent='';$('h1').style.visibility=$('#entry p').style.visibility='hidden'
+ stars.forEach(s=>{let b=s.getBoundingClientRect();s.animate([{transform:'none'},{transform:'translate('+(innerWidth/2-b.x-b.width/2)+'px,'+(.31*innerHeight-b.y-b.height/2)+'px) scale(.15)'}],{duration:950,fill:'forwards',easing:'ease-in-out'})})
+ for(let f of [196,293.66,392,493.88,587.33,987.77]){tone(f,5,.025);await sleep(145)}
+ await sleep(150);$('#entry').remove();$('h1').style.visibility='visible'
+ for(let v of ['身份确认成功。',window.BIRTHDAY_CONFIG?.name?'欢迎你，'+BIRTHDAY_CONFIG.name+'。':'欢迎你。','你的宇宙，已准备就绪。']){
+ $('h1').textContent=v;$('h1').animate([{opacity:0},{opacity:1,offset:.25},{opacity:1,offset:.8},{opacity:0}],{duration:1800,fill:'forwards'});tone(392,2,.018);tone(587,2,.014);await sleep(1800)}
+ try{if(await inside(true))return}catch{}location.reload()
+}
+})()
+</script></html>

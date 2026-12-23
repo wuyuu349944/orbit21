@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta name="robots" content="noindex, nofollow, noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 21 次公转 · 通关纪念</title><script src="../config.js"></script>
+<link rel="stylesheet" href="shared.css">
+<style>
+body{text-align:center;background:linear-gradient(180deg,transparent,#01041444 34%,#010517ab 75%,transparent),radial-gradient(ellipse,#0409187a,transparent)}
+main{width:min(94%,980px);margin:auto;min-height:100dvh;padding:7vh 0 5vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#crest{position:relative;width:min(91vw,74vh,810px);aspect-ratio:1280/620;animation:land 2.1s both}
+#crest canvas{position:absolute;inset:0;width:100%;height:100%}
+@keyframes land{from{opacity:0;transform:scale(1.47);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
+h1{font-size:clamp(34px,6.6vh,78px);letter-spacing:.26em;text-indent:.26em;line-height:1.45;text-shadow:0 0 35px #ffcf8077;animation:appear 1.2s .6s both}
+.note{font-size:clamp(14px,1.35vw,20px);color:#d9e1f3;line-height:1.86;letter-spacing:.15em;margin-top:1.4vh;animation:appear 1s 1s both}
+.record{margin:4vh auto;animation:appear 1s 1.4s both}
+.record div{display:flex;justify-content:center;gap:14px 28px;flex-wrap:wrap}
+.record span{display:inline-flex;gap:.75em;align-items:center}
+#fragments{font-size:clamp(13px,1.25vw,18px);color:#fff0c8}
+#fragments i{width:14px;height:24px;display:inline-block;background:conic-gradient(from 0deg,#fff,var(--c),#6b84c7,#fff,var(--c),#fff);clip-path:polygon(50% 0,100% 48%,50% 100%,0 52%)}
+#fragments span{filter:drop-shadow(0 0 9px var(--c))}
+#fragments .dim{filter:grayscale(1);opacity:.52}
+#badges{font-size:clamp(12px,1vw,15px);color:#e7ce9c;gap:9px 22px;line-height:1.7}
+#badges span:before{content:"✦";font-size:.8em}
+.rule{width:min(78%,480px);margin:2.2vh auto;height:1px;background:linear-gradient(90deg,transparent,#c9a578ad,transparent)}
+nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;font-size:clamp(13px,1.16vw,17px);animation:appear 1s 1.8s both}
+@media(max-width:600px){main{padding:12vh 0 6vh}h1{font-size:36px}.record div{gap:12px}#badges{max-width:340px;margin:auto}.note span{display:block}nav{gap:10px}nav button:first-child{order:3}}
+</style>
+<header class="topline"><small>ORBIT　 /　 XXI</small><button id="music">♫ 音乐</button></header>
+<main>
+<div id="crest"><canvas id="points" width="1280" height="620"></canvas></div>
+<h1>恭喜通关</h1>
+<p class="note">第二十次公转，已完成。<span>第二十一次公转，正式启程。</span></p>
+<section class="record"><div id="fragments"></div><div class="rule"></div><div id="badges"></div></section>
+<nav><button onclick="parent.switchPage('letter')">重读这封信</button><button class="primary" id="save">保存旅程纪念卡</button><button onclick="parent.location.href=new window.URL('../index.html#echo',window.location.href).href">返回星海</button></nav><script>
+{const c=BIRTHDAY_CONFIG;const n=document.querySelector('p.note');n.firstChild.nodeValue='第'+c.previous+'次公转，已完成。';n.querySelector('span').textContent='第'+c.current+'次公转，正式启程。';if(c.name)document.querySelector('h1').textContent=c.name+'，恭喜通关'}
+</script>
+</main>
+<script src="sky.js"></script>
+<script>
+parent.unlock('下一次公转')
+localStorage.orbitCompleted='1'
+const medals=parent.orbitMedals.all()
+const $=q=>document.querySelector(q),progress=JSON.parse(localStorage.getItem('birthday.progress')||'{}'),badges=JSON.parse(localStorage.getItem('orbit.final.badges')||'{}')
+const worlds=['回声','绮夜','绘梦'],keys=['echo','qiye','huimeng'],lights=['#9cafff','#74ebff','#ecaeef']
+const awards=medals.map(r=>r[1])
+$('#music').onclick=()=>parent.musicToggle()
+$('#fragments').innerHTML=worlds.map((x,i)=>'<span class="'+(progress[keys[i]]?'lit':'dim')+'" style="--c:'+lights[i]+'"><i></i>'+x+'碎片</span>').join('')
+$('#badges').innerHTML='<button id="collection">星海成就图鉴　'+awards.length+' / '+parent.orbitMedals.rows.length+'</button>'
+$('#collection').onclick=()=>parent.orbitMedals.board()
+const tones=['#9dccff','#ffc575','#edaeff','#f3d28c']
+const sprites=medals.map(([i,n,hint,quote,path])=>{
+ const c=document.createElement('canvas');c.width=c.height=96;const ctx=c.getContext('2d')
+ ctx.translate(48,48);ctx.beginPath();ctx.arc(0,0,39,0,Math.PI*2)
+ ctx.fillStyle='#142445';ctx.strokeStyle=ctx.shadowColor=tones[i];ctx.shadowBlur=9;ctx.lineWidth=2;ctx.fill();ctx.stroke()
+ ctx.scale(1.4,1.4);ctx.translate(-28,-28);ctx.lineCap=ctx.lineJoin='round';ctx.stroke(new Path2D(path));return c
+})
+const arrival=performance.now()
+const orbitAngles=[0],lengths=[0]
+for(let i=1;i<=720;i++){
+ const a=2*Math.PI*i/720
+ lengths[i]=lengths[i-1]+Math.hypot(543*Math.sin(a),222*Math.cos(a))
+}
+for(let i=1,j=1;i<=720;i++){
+ const target=lengths[720]*i/720
+ while(lengths[j]<target&&j<720)j++
+ orbitAngles[i]=(j-1+(target-lengths[j-1])/(lengths[j]-lengths[j-1]))*Math.PI/360
+}
+function ring(ctx,t,done=false){
+ const N=sprites.length
+ ctx.save();ctx.translate(640,309);ctx.rotate(-.257)
+ for(let i=0;i<N;i++){
+  const pos=(i/N+t*.009)%1*720,idx=Math.floor(pos),a=orbitAngles[idx]+(orbitAngles[idx+1]-orbitAngles[idx])*(pos-idx), u=done?1:Math.max(0,Math.min(1,(t-.14-i*2.8/N)/.85)),zoom=1+1.5*(1-u)**3
+  if(u<=0)continue
+  const x=Math.cos(a)*543*zoom,y=Math.sin(a)*222*zoom
+  const side=Math.min(71,2240/N)*(1+.08*Math.sin(a))
+  ctx.globalAlpha=u;ctx.drawImage(sprites[i],x-side/2,y-side/2,side,side)
+ }ctx.restore()
+}
+if(!awards.length)$('.rule').hidden=true
+const chart=Celestial.emblem(),g=$('#points').getContext('2d')
+$('#crest').prepend(chart)
+let last=0
+function twinkle(t){
+ requestAnimationFrame(twinkle);if(t-last<32)return;last=t
+ g.clearRect(0,0,1280,620);Celestial.orbit(g,640,309,1280,t*.001);ring(g,(t-arrival)*.001)
+}
+twinkle(0)
+setTimeout(()=>{parent.sparkle();parent.bell(196,undefined,.088,5)},580)
+$('#save').onclick=()=>{
+ const c=document.createElement('canvas');c.width=1800;c.height=awards.length>22?1270:1160
+ const b=c.getContext('2d'),sky=parent.document.querySelector('#sky')
+ b.drawImage(sky,0,0,c.width,c.height)
+ let grad=b.createLinearGradient(0,0,0,c.height);grad.addColorStop(0,'#03091a33');grad.addColorStop(1,'#03091ac9')
+ b.fillStyle=grad;b.fillRect(0,0,c.width,c.height)
+ b.strokeStyle='#e1c58d99';b.lineWidth=1.5;b.strokeRect(42,42,1716,c.height-84);b.strokeRect(51,51,1698,c.height-102)
+ for(let x of [46,1754])for(let y of [46,c.height-46])Celestial.star(b,x,y,29,2)
+ b.globalAlpha=1;b.drawImage(chart,350,95,1100,533);b.save();b.translate(350,95);b.scale(1100/1280,533/620);ring(b,0,true);b.restore()
+ b.textAlign='center'
+ function text(s,y,size,color='#fff0ce'){b.fillStyle=color;b.font=size+'px Georgia, STSong, SimSun, "Noto Serif CJK SC",serif';b.fillText(s,900,y,1540)}
+ text(BIRTHDAY_CONFIG.birthday||'O R B I T     /     '+BIRTHDAY_CONFIG.roman,91,23)
+ text(BIRTHDAY_CONFIG.name?BIRTHDAY_CONFIG.name+'，恭喜通关':'恭 喜 通 关',692,84)
+ text('第'+BIRTHDAY_CONFIG.current+'次公转，正式启程。',778,39)
+ text(worlds.filter((_,i)=>progress[keys[i]]).join('　　✦　　'),865,33,'#d5e2fd')
+ const lines=[];let line=''
+ b.font='23px Georgia, STSong, SimSun, serif'
+ for(const n of awards){
+  const s=line?line+'　·　'+n:n
+  if(b.measureText(s).width>1510){lines.push(line);line=n}else line=s
+ }
+ if(line)lines.push(line)
+ lines.forEach((s,i)=>text(s,921+i*((c.height-1040)/Math.max(1,lines.length)),Math.min(23,(c.height-1056)/lines.length),'#f9dc9d'))
+ text(new Date(badges['一封给你的信']||Date.now()).toLocaleDateString('zh-CN'),c.height-79,24)
+ let a=document.createElement('a');a.href=c.toDataURL();a.download=BIRTHDAY_CONFIG.title+'-旅程纪念卡.png';a.click();parent.bell(784)
+}
+</script></html>

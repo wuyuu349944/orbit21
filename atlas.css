@@ -1,0 +1,62 @@
+html[data-orbit=home] #cover{top:27%;letter-spacing:.25em}
+html[data-orbit=home] #cover small{font:12px Georgia,serif;letter-spacing:.46em;text-shadow:0 2px 9px #08142c}
+html[data-orbit=home] #cover h2{font-size:clamp(36px,min(6.95vw,10.6vh),124px);line-height:1.36;letter-spacing:.19em;margin:2.3vh 0 0;background:linear-gradient(#fffdf2 15%,#fff1cc 55%,#d6a765);background-clip:text;color:transparent;filter:drop-shadow(0 5px 18px #081020);text-shadow:none}
+html[data-orbit=home] #begin{position:absolute;top:48vh;left:50%;transform:translateX(-50%);border:1px solid #edd592af;padding:15px 39px;letter-spacing:.27em;font-size:16px;background:linear-gradient(108deg,#0d1d3880,#5e53523b,#162d4785);box-shadow:inset 0 1px 9px #98b5dd25,0 0 32px #7189c136}
+html[data-orbit=home] #begin:hover{background:#f6e4c6;color:#121939}
+#begin:after{content:'✦';margin-left:18px;font-size:12px}
+html[data-orbit=home] #sound{top:19px;right:calc(3% + 180px);z-index:31;display:flex;align-items:center}
+html[data-orbit=home] #sound button{height:34px;padding:0 13px;font-size:13px}
+html[data-orbit=home] #verse{top:69%;line-height:1.88;max-width:96%;font-size:clamp(15px,min(2vw,3.1vh),32px);color:#ffefcf;text-wrap:balance}
+html[data-orbit=home] #atlas header{top:25px;left:4%;display:flex;align-items:center;gap:18px;font-size:16px;letter-spacing:.28em}
+#atlas header svg{width:45px;height:31px;color:#e8cf9e}
+#atlas #tabs{display:none}
+#atlas #nodes{position:absolute;inset:0;pointer-events:none}
+html[data-orbit=home] #nodes button{position:absolute;transform:translate(-50%, -50%);width:min(24vw,38vh);height:24vh;display:grid;justify-items:center;align-content:end;pointer-events:auto;border:0;border-radius:50%;background:none;backdrop-filter:none;box-shadow:none;text-shadow:0 0 12px #000,0 2px 6px #040919;overflow:visible}
+#nodes label{position:absolute;top:96%;color:#ffedca;cursor:pointer;letter-spacing:.24em;font-size:clamp(17px,1.54vw,30px);text-indent:.24em}
+#nodes label small{color:#ead7b3;font:10px Georgia;letter-spacing:.25em;display:block;margin:7px 0}
+#nodes em{position:absolute;top:calc(96% + 55px);font-size:13px;opacity:0;transition:.27s;font-style:normal;color:white}
+#nodes button:is(:hover,:focus-visible) em{opacity:1}
+#nodes button:is(:hover,:focus-visible) label{filter:drop-shadow(0 0 8px #fff0ba)}
+html[data-orbit=home] #track{bottom:auto;top:48%;transform:translate(-50%,-50%);z-index:2;pointer-events:none;align-items:center;justify-content:center;gap:12px;min-width:70px}
+html[data-orbit=home] #atlas #track:has(.assemble){display:flex;align-items:center;flex-direction:column;width:fit-content;gap:8px}
+#track:empty{display:none}
+html[data-orbit=home] #atlas #track:has(.assemble) span{position:absolute;left:50%;top:50%;margin:-13px 0 0 -8px;animation:haloSpin 17s linear infinite;animation-delay:calc(var(--n,0)*-5.666s)}
+#track span:nth-child(2){--n:1}#track span:nth-child(3){--n:2}
+@keyframes haloSpin{from{transform:rotate(0) translateY(clamp(62px,11vh,130px)) rotate(17deg)}to{transform:rotate(360deg) translateY(clamp(62px,11vh,130px)) rotate(17deg)}}
+html[data-orbit=home] #atlas #track .assemble{border:none;animation:none;letter-spacing:.16em;padding:1em;font-size:clamp(14px,1.25vw,21px);box-shadow:none;backdrop-filter:none;background:none;text-shadow:0 1px 6px #000,0 0 14px #ffd683;color:#fff3cf}
+#atlas #track .assemble:hover{filter:brightness(1.4)}
+#atlas:not(.inside) :is(footer,nav,#tip),#atlas.inside :is(#nodes,#track){display:none!important}
+html[data-orbit=home] #atlas.inside nav{bottom:15%;left:50%;transform:translateX(-50%);right:auto}
+html[data-orbit=home] #atlas.inside footer{left:5%;bottom:13%;max-width:31%}
+html[data-orbit=home] #fly{background:#f3dfb5;color:#141c30;padding:15px 30px}
+html[data-orbit=home] #tip{bottom:17%;right:4%}
+#revisit:before{content:'旅 程 回 廊';position:absolute;bottom:calc(100% + 10px);font:11px var(--o-font);letter-spacing:.35em;color:#d7c29c}
+html[data-orbit=home] #revisit{bottom:2%;gap:clamp(20px,3vw,60px)}
+html[data-orbit=home] #revisit button{padding:4px;background:none;border:0;box-shadow:none;backdrop-filter:none;display:grid;justify-items:center;color:#f9dca5}
+#revisit svg{width:26px;height:26px;transition:.24s}
+#revisit button:hover svg{transform:translateY(-5px);filter:drop-shadow(0 0 9px gold)}
+#revisit button span{font-size:12px;position:absolute;bottom:100%;opacity:0;transition:.3s;padding-bottom:4px}
+#revisit:has(button:hover):before{opacity:0}
+#revisit button{position:relative}
+#revisit button:is(:hover,:focus-visible) span{opacity:1}
+#atlas:has(+ *){isolation:auto}
+@media(max-height:650px){#revisit:before{display:none}#nodes label small{margin:3px 0}#nodes em{display:none}}
+@media(max-width:780px){
+ html[data-orbit=home] #atlas header{top:22px;font-size:12px;gap:7px}
+ #atlas header small{display:none}
+ html[data-orbit=home] #sound{right:3%;top:57px;left:auto}
+ html[data-orbit=home] #nodes button{width:37vw;height:16vh}
+ #nodes em{display:none}
+ #nodes label{font-size:15px}
+ html[data-orbit=home] #atlas.inside footer{top:14%;bottom:auto;left:0;max-width:100%}
+ html[data-orbit=home] #atlas.inside nav{bottom:18%}
+ html[data-orbit=home] #cover h2{font-size:9vw}
+ html[data-orbit=home] #cover{top:33%}
+ html[data-orbit=home] #cover small{font-size:10px}
+}
+
+[data-orbit=home] #cover h2{animation:titleDawn 1.65s both}
+@keyframes titleDawn{from{opacity:0;letter-spacing:.31em;filter:blur(7px)}to{opacity:1;letter-spacing:.19em;filter:blur(0)}}
+[data-orbit=home] #atlas:not(.inside) #nodes{animation:nodeIntro 1.2s both}
+@keyframes nodeIntro{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#cover h2,#atlas #nodes{animation:none!important}}
