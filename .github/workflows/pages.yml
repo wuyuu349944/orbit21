@@ -18,11 +18,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack website
+      - name: Prepare uploaded website
         run: |
-          cat payload/part-* > /tmp/website.zip
           mkdir -p _site
-          unzip -q /tmp/website.zip -d _site
+          cp *.html *.css *.js _site/
+          cp -R ceremony echo huimeng qiye _site/
+          touch _site/.nojekyll
+          test -f _site/index.html
+          test -f _site/journey.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
