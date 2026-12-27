@@ -85,6 +85,48 @@ span,p{color:#d7e3fb}
 @media(prefers-reduced-motion:reduce){.notice,.medal{animation:none}}
 </style><button id="entry"></button><button id="token" hidden><i></i>拾取${names[keys.indexOf(id)]}碎片</button><dialog></dialog>`
 const $=s=>ui.querySelector(s),entry=$('#entry'),token=$('#token'),d=$('dialog')
+const tones=['#92caff','#ffd48a','#efa6ff']
+function star(i,on=true){
+ const dust=on?Array.from({length:72},(_,j)=>{
+ let t=j*2.4,r=12+33*((j*37%73)/73),x=r*Math.cos(t),y=r*Math.sin(t)*.37-.29*x
+ return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(j%6?.69:1.34)+'" opacity="'+(.35+j%6*.12)+'"/>'
+ }).join(''):''
+ return '<i class="orbitSpark '+(on?'':'unlit')+'" style="--t:'+tones[i]+'" aria-hidden="true"><svg viewBox="-50 -57 100 114"><g>'+dust+'</g><path d="M0 -55 C2 -7 3 -2 36 0 C3 2 2 7 0 55 C-2 7 -3 2 -36 0 C-3 -2 -2 -7 0 -55Z"/></svg></i>'
+}
+const paint=`
+i.orbitSpark{display:block;position:relative;flex:none;width:78px;height:90px;margin:auto;pointer-events:none;filter:none!important;overflow:visible;background:none!important;clip-path:none!important}
+i.orbitSpark::before,i.orbitSpark::after{display:none!important}
+i.orbitSpark svg{width:100%;height:100%;display:block;overflow:visible;stroke:none;fill:var(--t);filter:drop-shadow(0 0 6px var(--t));animation:breathS 3.6s infinite ease-in-out}
+i.orbitSpark path{fill:white;filter:drop-shadow(0 0 5px var(--t)) drop-shadow(0 0 13px var(--t))}
+i.orbitSpark g{animation:driftS 6s ease-in-out infinite alternate}
+i.orbitSpark.unlit svg{animation:none;filter:none}i.orbitSpark.unlit path{fill:none;stroke:#bdcce2;stroke-width:3;filter:none}
+@keyframes breathS{50%{transform:translateY(-4%) scale(.92);opacity:.8}}
+@keyframes driftS{to{transform:rotate(27deg) scale(.88)}}
+@media(prefers-reduced-motion:reduce){i.orbitSpark svg,i.orbitSpark g{animation:none}}
+`
+const css=document.createElement('style')
+css.textContent=paint+`
+.gallery main{position:relative;gap:0;justify-content:space-around;margin:5px auto 12px;width:min(100%,650px)}
+.gallery main button{width:33%;flex-direction:column;gap:0;line-height:1.6;z-index:1}
+.gallery main i.orbitSpark{width:clamp(32px,6vh,54px);height:clamp(37px,7vh,62px);opacity:1}
+.gallery main.joined:before{content:'';position:absolute;top:clamp(18px,3.5vh,31px);left:17%;right:17%;height:1px;background:linear-gradient(90deg,#ffeab744,#fff2c8,#ffeab744) 0 0/50% 100%;animation:threadS 4s linear infinite;box-shadow:0 0 6px #ffda8a}
+@keyframes threadS{to{background-position:100% 0}}
+#token i.orbitSpark{width:100px;height:114px;margin-bottom:2px}
+#flight.orbitSpark{position:fixed;width:110px;height:126px;margin:0;left:0;top:0}
+#detail i.orbitSpark,dialog>i.orbitSpark{width:min(29vw,21vh);height:min(33vw,24vh)}
+`
+ui.append(css)
+if(keys.includes(id))token.querySelector('i').outerHTML=star(keys.indexOf(id))
+if(id==='home'){
+ const style=document.createElement('style')
+ style.textContent=paint+'#atlas #track span,.orbit-shard{font-size:0!important;filter:none!important;overflow:visible!important}#track span i.orbitSpark,.orbit-shard i.orbitSpark{width:34px;height:39px;margin:-6px -9px}#track span:before,#track span:after{display:none!important}'
+ document.head.append(style)
+ const decorate=()=>{const track=document.getElementById('track');if(!track)return
+ function fill(){const p=get(key);track.querySelectorAll('span').forEach((el,i)=>{if(i<3&&!el.querySelector('.orbitSpark'))el.innerHTML=star(i,!!p[keys[i]])})}
+ fill();new MutationObserver(fill).observe(track,{childList:true})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',decorate);else decorate()
+}
+
 function update(){entry.textContent='✧ 旅程成就　·　碎片 '+count()+' / 3'+(id==='qiye'?'　J':'');if(keys.includes(id)&&!get(key)[id])localStorage.removeItem('orbit.time.'+id)}
 update();addEventListener('storage',update)
 let locked,done,busy=false
@@ -216,13 +258,16 @@ function board(){
  scan();begin()
  const p=get(key),a=data()
  d.className='gallery'
- d.innerHTML='<div class="mast"><small>O R B I T　 /　 X X I</small><h2>星海成就图鉴</h2><button id="dismiss" aria-label="收起">×</button></div><main>'+keys.map((k,i)=>'<button class="'+(p[k]?'':'dim')+'"><i></i>'+names[i]+'碎片</button>').join('')+'</main><div class="filters">'+['全部',...worldLabels].map((n,i)=>'<button data-tab="'+(i-1)+'">'+n+'</button>').join('')+'</div><div id="score"></div><section id="wall"></section><div id="detail" hidden></div>'
+ d.innerHTML='<div class="mast"><small>O R B I T　 /　 X X I</small><h2>星海成就图鉴</h2><button id="dismiss" aria-label="收起">×</button></div><main>'+keys.map((k,i)=>'<button class="'+(p[k]?'':'dim')+'">'+star(i,!!p[k])+names[i]+'碎片</button>').join('')+'</main><div class="filters">'+['全部',...worldLabels].map((n,i)=>'<button data-tab="'+(i-1)+'">'+n+'</button>').join('')+'</div><div id="score"></div><section id="wall"></section><div id="detail" hidden></div>'
+ $('main').classList.toggle('joined',keys.every(k=>p[k]))
  const detail=$('#detail'),wall=$('#wall')
  function awardInfo(el,r){
   const n=r[1],stamp=a[n],unseen=get(newKey)
   if(unseen[n]){delete unseen[n];localStorage.setItem(newKey,JSON.stringify(unseen));el.classList.remove('fresh');refresh()}
   detail.hidden=false
   detail.innerHTML='<button class="return">‹　返回图鉴</button>'+mark(r)+'<small>'+worldLabels[r[0]]+'　/　'+(['探索成就','隐藏成就','稀有成就'][r[5]||0])+'</small><h2>'+n+'</h2><p>'+r[3]+'</p><span>'+r[2]+'<br>'+(stamp>0?new Date(stamp).toLocaleString('zh-CN'):'此前已获得')+'</span>'
+  const si=rows.indexOf(r)-18
+  if(si>=0&&si<3){detail.querySelector('.medal').outerHTML=star(si);detail.querySelector('p').innerHTML=texts[si]}
   detail.querySelector('button').onclick=()=>{detail.hidden=true;el.focus({preventScroll:true})}
   detail.querySelector('button').focus({preventScroll:true})
  }
@@ -261,16 +306,19 @@ window.addEventListener('keydown',e=>{if(e.code==='KeyJ'&&!e.repeat&&!e.target.c
 if(id==='qiye')entry.title='按 J 查看旅程成就'
 function collect(cb){
  if(busy||get(key)[id])return
- const r=token.getBoundingClientRect(),dest=entry.getBoundingClientRect()
+ const source=id==='echo'?document.getElementById('token'):token
+ const r=source.getBoundingClientRect(),dest=(id==='echo'?document.getElementById('bookLink'):entry).getBoundingClientRect()
  begin();done=cb
  localStorage.setItem(key,JSON.stringify({...get(key),[id]:true}));localStorage.setItem('orbit.time.'+id,Date.now())
- const gem=document.createElement('i');gem.id='flight';ui.append(gem)
- const tr=(x,y,s)=>'translate('+(x-innerWidth*.5-19)+'px,'+(y-innerHeight*.46-31)+'px) scale('+s+')'
- gem.animate([{transform:tr(r.width?r.left+r.width/2:innerWidth/2,r.width?r.top+38:innerHeight*.55,1)},{offset:.42,transform:'translate(-19px,-31px) scale(1.55)',filter:'drop-shadow(0 0 24px #fff3ae) brightness(1.55)'},{offset:.7,transform:'translate(-19px,-31px) scale(1.5)'},{transform:tr(dest.left+24,dest.top+14,.12)}],{duration:1550,easing:'ease-in-out',fill:'forwards'})
- for(let n=0;n<18;n++){let a=n*2.4,s=document.createElement('b');s.style='position:absolute;left:50%;top:50%;width:2px;height:2px;background:white';gem.append(s);s.animate([{transform:'translate('+95*Math.sin(a)+'px,'+95*Math.cos(a)+'px)',opacity:0},{opacity:1},{transform:'none',opacity:0}],{delay:300,duration:760,fill:'both'})}
+ if(id==='echo')window.dispatchEvent(new Event('orbit-picked'))
+ const holder=document.createElement('div');holder.innerHTML=star(keys.indexOf(id))
+ const gem=holder.firstChild;gem.id='flight';ui.append(gem)
+ const tr=(x,y,k)=>'translate('+(x-55)+'px,'+(y-63)+'px) scale('+k+')'
+ const mid=tr(innerWidth/2,innerHeight*.44,Math.min(2.1,innerHeight/300))
+ gem.animate([{transform:tr(r.width?r.left+r.width/2:innerWidth/2,r.height?r.top+r.height*.4:innerHeight*.55,.86)},{offset:.44,transform:mid,filter:'brightness(1.65)'},{offset:.7,transform:mid},{transform:tr(dest.left+22,dest.top+15,.16)}],{duration:1550,easing:'ease-in-out',fill:'forwards'})
  try{let a=new AudioContext(),o=a.createOscillator(),v=a.createGain();o.frequency.value=1046.5;o.connect(v).connect(a.destination);v.gain.value=.055;v.gain.exponentialRampToValueAtTime(.0001,a.currentTime+1.3);o.start();o.stop(a.currentTime+1.4);o.onended=()=>a.close()}catch{}
  setTimeout(()=>{gem.remove();update();scan();entry.animate([{filter:'brightness(2)'},{filter:'brightness(1)'}],600)
- let i=keys.indexOf(id);d.innerHTML='<i></i><h2>已获得 · '+names[i]+'碎片</h2><p>'+texts[i]+'</p><button id="leave">返回星域</button>　<button id="stay">留在当前</button>'
+ let i=keys.indexOf(id);d.innerHTML=star(i)+'<h2>'+titles[i]+'</h2><p>'+texts[i]+'</p><button id="leave">返回星域</button>　<button id="stay">留在当前</button>'
  $('#leave').onclick=()=>location.href='journey.html';$('#stay').onclick=close;d.showModal()
  },1550)
 }
@@ -283,3 +331,4 @@ window.orbitJournal={collect,place(obj,cam,visible,action,near){
 }}
 if(id==='echo'){token.style.left='50%';token.style.top='44%';token.onclick=()=>collect();setInterval(()=>token.hidden=busy||!!get(key).echo||!['free','near'].includes(window.lakeMode?.()),200)}
 })()
+
