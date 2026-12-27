@@ -250,7 +250,7 @@ function finishWish(){
  document.body.classList.add('party');party=performance.now()+1020
  parent.sweep(.16,true,1.13);video.style.opacity='0';tx=.5;ty=.49;zoom=1
  setTimeout(()=>{phase('fire');parent.setMood('fire');parent.sparkle()},1020)
- setTimeout(()=>{off();$('birthday').innerHTML='<small>HAPPY BIRTHDAY</small>生日快乐';if(BIRTHDAY_CONFIG.name)$('birthday').querySelector('small').textContent=BIRTHDAY_CONFIG.name+'，';$('birthday').className='celebrate';$('birthday').hidden=false},6350)
+ setTimeout(()=>{off();$('birthday').innerHTML='<small>HAPPY BIRTHDAY</small>生日快乐';if(BIRTHDAY_CONFIG.name)$('birthday').querySelector('small').textContent=BIRTHDAY_CONFIG.name;$('birthday').className='celebrate';$('birthday').hidden=false},6350)
  setTimeout(()=>$('birthday').animate([{opacity:1},{opacity:0}],{duration:860,fill:'forwards'}),12850)
  setTimeout(()=>{phase('fade');let el=$('birthday');el.getAnimations().forEach(a=>a.cancel());el.textContent='愿你在新的一岁里，有很多值得期待的明天。';el.className='blessing';parent.sparkle()},14300)
  setTimeout(()=>parent.switchPage(true),17400)
