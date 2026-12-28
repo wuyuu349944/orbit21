@@ -55865,7 +55865,7 @@ const skyFX=$('extra'),pen=skyFX.getContext('2d'),introBox=$('act')
 const {glow:goldGlow,star:goldStar}=Celestial
 const roll=n=>Math.floor(Math.random()*n)
 const choose=a=>a[roll(a.length)]
-const captions=['谢谢参与，寿星也不例外。','恭喜你，获得了一个空盒子。','你的运气可能还在来的路上。','很接近了，只差了另外 99 种可能。','恭喜获得空气一份，永久有效。','这份礼物比较特别，需要发挥想象力。']
+const captions=[["一百万元", "单位是欢乐豆，请注意查收。"], ["五分钟假期", "从你看到这句话开始计算。"], ["隐身体验券", "闭上眼睛即可使用。"], ["永久会员", "恭喜成为本网站终身免费会员。"], ["空气一份", "刚刚那一口就是。"], ["免单券", "本次抽奖产生的全部费用由我承担。"], ["好运兑换券", "集齐100张即可兑换一次抽奖机会。"], ["神秘大奖", "由于过于神秘，目前无人知晓。"], ["豪华旅游套餐", "起点：卧室。终点：客厅。"], ["谢谢参与", "恭喜抽中本次活动最受欢迎的奖项。"]]
 
 const spotlight=new T.PointLight(0xffc86b,0,8);scene.add(spotlight)
 let remain=100,hiddenStar,pickStar,slots,swaps,pressedAt,branchStart,mouseX=.5,mouseY=.47,followX=.5,followY=.78
@@ -55890,15 +55890,15 @@ function confirmBox(){
   }else{
    act('empty');note(294);later(215,()=>note(196))
    introBox.innerHTML='<div class="slip"><small>ORBIT　 /　 XXI</small><strong></strong><span>✦</span></div>'
-   introBox.querySelector('strong').textContent=choose(captions)
-   later(1750,()=>show('好了，今天的生日环节到此结束。','',[['就这？',appeal]]))
+   const [title,copy]=choose(captions);introBox.querySelector('strong').textContent=title;introBox.querySelector('span').textContent=copy
+   later(1750,()=>show('怎么样，精心挑选的。','',[['就这？',appeal]]))
   }
  })
 }
 function appeal(){
  act('appeal');opening=0;selected=null
  parent.setMood('drop');parent.duck(.46)
- show('怎么了？','对抽奖结果不满意？',[
+ show('对本次抽奖有什么意见吗？','',[
  ['我不服，再来一次。',dial],['我怀疑你在作弊。',shuffle],['今天可是我生日！',privilege],['行吧，那我走了。',credits]])
 }
 function result(line,badge,desc=''){
@@ -55912,20 +55912,20 @@ function dial(){
  act('dial');pct=1;parent.setMood('shuffle');parent.duck(.42)
  introBox.innerHTML='<div class="odds"><small>中奖概率</small><output>1%</output><input aria-label="中奖概率" type="range" min="1" max="100" value="1"><span>拖动星星</span></div>'
  let bounced=false,line=-1,bar=introBox.querySelector('input')
- const hints=[[1,'你应该不会偷偷修改概率吧？'],[10,'嗯？'],[30,'你的鼠标在干什么？'],[50,'等等，这个东西是可以拖动的吗？'],[75,'我还在看着呢。'],[90,'请停止你的违规操作。'],[99,'给宇宙留一点尊严吧。'],[100,'……行。']]
+ const hints=[[1,'这是你目前的中奖概率。'],[10,'嗯？'],[30,'这个是给你看的。'],[50,'不是给你改的！'],[75,'等等，我锁一下。'],[80,'……怎么还能动？'],[90,'你这样显得我很没有技术含量。'],[99,'留一点悬念吧。'],[100,'行，你清高。']]
  function update(){
   if(!bounced&&Number(bar.value)>=75){
-   bounced=true;bar.disabled=true;bar.value=50;note(196);parent.sweep(.09,false,.32)
+   bounced=true;line=-1;bar.disabled=true;bar.value=50;note(196);parent.sweep(.09,false,.32)
    bar.animate([{translate:'0'},{translate:'-18px'},{translate:'7px'},{translate:'0'}],370)
-   later(510,()=>{bar.disabled=false;bar.focus({preventScroll:true})})
+   later(510,()=>{show("好了，问题解决。");line=-1;bar.disabled=false;bar.focus({preventScroll:true})})
   }
   pct=Number(bar.value);bar.style.setProperty('--p',pct+'%')
   introBox.querySelector('output').textContent=pct+'%'
   let idx=hints.findLastIndex(x=>x[0]<=pct)
-  if(line!==idx){show(hints[idx][1]);note(330*2**(idx/6));line=idx}
+  if(line!==idx){show(bar.disabled?hints[4][1]:hints[idx][1]);note(330*2**(idx/6));line=idx}
   if(pct===100){
    bar.disabled=true;flash=clock;introBox.firstChild.animate([{opacity:1},{opacity:0,filter:'blur(9px)',scale:'1.2'}],{duration:650,fill:'forwards'});parent.sweep(.14,true,.8)
-   later(960,()=>result('经核实，本次抽奖完全公平。','命运掌握在自己手里','没有任何人为干预。'))
+   later(960,()=>result('恭喜你，凭借自己的实力成功中奖。','命运掌握在自己手里','全程没有任何人为干预。'))
   }
  }
  bar.oninput=update;update()
@@ -56128,40 +56128,40 @@ function findStar(e){
 }
 function privilege(){
  act('privilege');remain=100;oldCount=100;singles=0;parent.setMood('gift');parent.duck(.51);zoomGoal=1
- choices('对哦，差点忘记了这么重要的事情。')
+ choices('知道啊。','不然我闲着没事做这个网站干什么。')
 }
-function choices(text){
+function choices(text,sub=''){
  const opts=[['排除一个错误答案',()=>cut(1)]]
  if(remain>50)opts.push(['排除五十个错误答案',()=>cut(50)])
  else if(remain>2)opts.push(['排除其余错误答案',()=>cut(remain-1)])
  opts.push(['我全都要',all])
- show(text,'寿星特权　·　还剩 '+remain+' 份礼物',opts)
+ show(text,(sub?sub+'　':'')+'寿星特权　·　还剩 '+remain+' 份礼物',opts)
 }
 function cut(n){
  oldCount=remain;cutTime=clock;singles=n===1?singles+1:0;remain=Math.max(1,remain-n);parent.sweep(.07,true,.63);note(784)
- if(remain===1){result('刚刚好，只剩下这一份。','寿星特权');return}
+ if(remain===1){result('好了，现在想输都有点困难。','寿星特权');return}
  if(singles===3){award('极具耐心');choices('你是打算一个一个排除到明年生日吗？')}else choices(remainingLine())
 }
-function remainingLine(){return remain===2?'现在，二选一。':remain<50?'还能再少一点。':'空盒子已经悄悄离场了。'}
+function remainingLine(){return remain===2?'现在你的胜率已经超过了绝大多数抽奖活动。':singles?'好的，少了一个。':'一下子清静了不少。'}
 function all(){
- act('all');remain=100;show('？');parent.duck(.22);later(660,()=>show('你倒是一点也不客气。'))
+ act('all');remain=100;show('？');parent.duck(.22);later(660,()=>show('早知道就只放一个了。'))
  later(1320,()=>parent.sweep(.21,true,1.85))
- later(3190,()=>{parent.unlock('寿星特权');result('好吧，谁让你今天过生日呢。','成年人不做选择')})
+ later(3190,()=>{parent.unlock('寿星特权');result('行，给你打包了。','成年人不做选择','运费算我的。')})
 }
 
 function chase(){
  act('chase');minis??=captureBoxes();award('口是心非');parent.setMood('shuffle')
  followX=.5;followY=.42;evaded=trailTime=swarmAt=0;impact=-1;lastRun=performance.now()
- show('那你甩得掉它吗？','移动鼠标试试看。')
+ show('那你问问它同不同意。','移动鼠标试试看。')
 }
 function chaseMotion(t,w,h,d){
  const now=performance.now(),dt=clamp((now-lastRun)/1000,0,.12);lastRun=now
  const sep=Math.hypot((mouseX-followX)*w,(mouseY-followY)*h)/d
  if(!swarmAt){
   if(sep>.18)trailTime+=dt
-  if(trailTime>.29){evaded++;trailTime=0;note(390+evaded*70)}
+  if(trailTime>.29){evaded++;if(evaded===2)show('跑得还挺快。');trailTime=0;note(390+evaded*70)}
   if(sep<.062&&t-impact>1.3){impact=t;note(740,.4)}
-  if((evaded>=3&&t>2.8)||t>6.2){swarmAt=t;show('不许跑。');parent.sweep(.1,true,.73);later(1780,()=>result('抱歉。','', '本店不支持拒收。'))}
+  if((evaded>=3&&t>2.8)||t>6.2){swarmAt=t;show('好了，现在它们全来了。');parent.sweep(.1,true,.73);later(1780,()=>result('经一致表决，拒收申请未通过。','', ''))}
  }
  const q=1-Math.exp(-dt*(swarmAt?7:2.8))
  followX+=(mouseX-followX)*q;followY+=(mouseY-followY)*q
@@ -56176,13 +56176,13 @@ function chaseMotion(t,w,h,d){
  }
 }
 function credits(){
- act('credits');parent.duck(.004,.65);show('好的。','感谢你的参与。')
+ act('credits');parent.duck(.004,.65);show('好的。','那就祝你生日快乐。')
  later(1350,()=>{show('');introBox.innerHTML='<div class="credits"><small>ORBIT　 /　 XXI</small><strong>'+BIRTHDAY_CONFIG.title+'</strong>本次旅程已结束。<br>感谢游玩。</div>'})
  later(4880,()=>{act('peek');selected=gifts[prize];focus=1;parent.setMood('drop');show('……真走啊？');later(1880,returnGift)})
 }
 function returnGift(){
  award('欲擒故纵')
- show('等等！你走了，这份礼物怎么办？','',[['那我勉强收下吧。',unwrap],['不要了',chase]])
+ show('你走了，我后面写的代码给谁看？','',[['那我勉强收下吧。',unwrap],['不要了',chase]])
 }
 // Render the five existing models once at miniature scale for the orbit.
 let minis
